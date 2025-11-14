@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5; }
+        header { background:#0b57cf; padding:20px; color:white; text-align:center; }
+        nav { background:#003d99; padding:10px; text-align:center; }
+        nav a { color:white; margin:0 15px; font-weight:bold; text-decoration:none; }
+        nav a:hover { text-decoration:underline; }
+
+        .container { width:90%; margin:auto; padding:20px; }
+        .section-title { font-size:24px; margin:20px 0 10px; color:#003d99; }
+
+        .product-grid { display:flex; gap:20px; flex-wrap:wrap; }
+        .product { background:white; width:250px; padding:10px; border-radius:8px; box-shadow:0 0 5px rgba(0,0,0,0.2); }
+        .product img { width:100%; height:200px; object-fit:cover; border-radius:8px; }
+
+        form { background:white; padding:20px; border-radius:10px; width:350px;
+               box-shadow:0 0 5px rgba(0,0,0,0.3); }
+        input { width:100%; padding:8px; margin:8px 0; border:1px solid #ccc; border-radius:5px; }
+        button { width:100%; padding:10px; border:none; background:#003d99; color:white; cursor:pointer; border-radius:5px; }
+        button:hover { background:#0b57cf; }
+
+        .list-box { background:white; padding:15px; border-radius:10px; margin-bottom:20px;
+                    box-shadow:0 0 5px rgba(0,0,0,0.3); }
+    </style>
+
+    <script>
+        function validateRegistration(){
+            let user = document.getElementById("regUser").value;
+            let pass = document.getElementById("regPass").value;
+            let email = document.getElementById("regEmail").value;
+
+            if(user=="" || pass=="" || email==""){
+                alert("All fields are required!");
+                return false;
+            }
+            alert("Registration Successful!");
+            return true;
+        }
+
+        function validateLogin(){
+            let user = document.getElementById("logUser").value;
+            let pass = document.getElementById("logPass").value;
+
+            if(user=="" || pass==""){
+                alert("Please enter username and password!");
+                return false;
+            }
+            alert("Login Successful!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>My E-Commerce Portal</h1>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Product Items</a>
+    <a href="#register">Register</a>
+    <a href="#login">Login</a>
+    <a href="#orders">Orders</a>
+    <a href="#wishlist">Wishlist</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#about">About Us</a>
+</nav>
+
+
+<!-- HOME -->
+<section class="container" id="home">
+    <h2 class="section-title">Welcome to Our Store</h2>
+    <img src="https://images.unsplash.com/photo-1515165562835-c4c7bc2a1e04?q=80&w=1200" 
+         style="width:100%; border-radius:10px;">
+</section>
+
+
+<!-- PRODUCTS -->
+<section class="container" id="products">
+    <h2 class="section-title">Product Items</h2>
+
+    <div class="product-grid">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80" alt="">
+            <h3>Gaming Laptop</h3>
+            <p>₹85,999</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1512499617640-c2f999098c01?q=80" alt="">
+            <h3>Smartphone</h3>
+            <p>₹25,499</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80" alt="">
+            <h3>Headphones</h3>
+            <p>₹2,499</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80" alt="">
+            <h3>DSLR Camera</h3>
+            <p>₹45,999</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- REGISTRATION FORM -->
+<section class="container" id="register">
+    <h2 class="section-title">User Registration</h2>
+
+    <form onsubmit="return validateRegistration()">
+        <input type="text" id="regUser" placeholder="Enter Username">
+        <input type="email" id="regEmail" placeholder="Enter Email">
+        <input type="password" id="regPass" placeholder="Enter Password">
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+
+<!-- LOGIN FORM -->
+<section class="container" id="login">
+    <h2 class="section-title">Login</h2>
+
+    <form onsubmit="return validateLogin()">
+        <input type="text" id="logUser" placeholder="Enter Username">
+        <input type="password" id="logPass" placeholder="Enter Password">
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+
+<!-- ORDERS -->
+<section class="container" id="orders">
+    <h2 class="section-title">Your Orders</h2>
+    <div class="list-box">
+        <ul>
+            <li>Order #101 – Gaming Laptop</li>
+            <li>Order #102 – Wireless Earbuds</li>
+            <li>Order #103 – Smartwatch</li>
+        </ul>
+    </div>
+</section>
+
+
+<!-- WISHLIST -->
+<section class="container" id="wishlist">
+    <h2 class="section-title">Your Wishlist</h2>
+    <div class="list-box">
+        <ul>
+            <li>DSLR Camera</li>
+            <li>Bluetooth Speaker</li>
+            <li>4K Monitor</li>
+        </ul>
+    </div>
+</section>
+
+
+<!-- REVIEWS -->
+<section class="container" id="reviews">
+    <h2 class="section-title">Comments & Reviews</h2>
+    <div class="list-box">
+        <p>⭐⭐⭐⭐⭐ – Excellent products and fast delivery!</p>
+        <p>⭐⭐⭐⭐ – Good quality, value for money.</p>
+        <p>⭐⭐⭐ – Packaging could be improved.</p>
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="container" id="contact">
+    <h2 class="section-title">Customer Care & Reporting</h2>
+    <div class="list-box">
+        <p><b>Email:</b> support@myecommerce.com</p>
+        <p><b>Phone:</b> +91 98765 43210</p>
+        <p><b>Report Issue:</b> report@myecommerce.com</p>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="container" id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="list-box">
+        <p>We are an online shopping platform providing top-quality electronics, fashion, and lifestyle products at affordable prices. Our aim is to offer seamless shopping with fast delivery and secure payments.</p>
+    </div>
+</section>
+
+</body>
+</html>
